@@ -5,7 +5,7 @@
     "": {
       "name": "@a2f0/dnbm",
       "devDependencies": {
-        "@a2f0/agent-tool": "0.1.83",
+        "@a2f0/agent-tool": "0.1.94",
         "@a2f0/ct-client": "0.1.7",
         "@a2f0/dnbm-synth": "workspace:*",
         "@biomejs/biome": "2.6.4",
@@ -41,7 +41,7 @@
     },
   },
   "packages": {
-    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.83", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-Xcp+W+R1NxaW66+PXqpvPl8LzDqZEAJ9rMKpmmoPzCa9DuGJGETdQSOVaj2V8hoF8yzdei5I/RtTbWw13oA+oA=="],
+    "@a2f0/agent-tool": ["@a2f0/agent-tool@0.1.94", "", { "dependencies": { "@resvg/resvg-wasm": "2.6.2" }, "bin": { "agent-tool": "src/index.ts" } }, "sha512-ZNTMWrEeZpBOlZuKsYC2GoZc//qKUdOEhn1dSoyATiE7Zl/0VuebP1epMBFmKlPv65g6xT8fhsA1BTMzUA3t4A=="],
 
     "@a2f0/ct-client": ["@a2f0/ct-client@0.1.7", "", {}, "sha512-43oR0r9whel+A+zfKDMb+8zHZRfl+XR4OjN9wCGDXoiRFkkui/XsMHc34lHck+mwX3IEekgHO5cw4lw7okLa1g=="],
 
