@@ -54,6 +54,14 @@ Worker version and bindings with this configuration, verify the domain through
 its owning Terraform plan, and preview the exact built assets. A successful
 bundle alone does not verify those identities.
 
+`package.json` overrides `ws` to 8.23.1 under `miniflare@5.20261023.0-beta`, the
+Miniflare that Wrangler 4.153.0 pins, because that Miniflare pins `ws` 8.21.0, which
+[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) affects and
+CI's `bun audit` rejects. Miniflare 5.20261208.1 (Wrangler 4.173.1) ships `ws` 8.23.1
+itself. When upgrading Wrangler past 4.153.0 (with the checks above), remove this
+override; it applies to no other Miniflare version. `test/siteMetadata.test.ts` runs
+`wrangler dev`, which loads Miniflare with the overridden `ws`.
+
 `upload_source_maps: false` preserves the upload policy from before
 [Wrangler 4.150](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.150.0)
 changed its default. The site's existing linked source maps remain static assets.
