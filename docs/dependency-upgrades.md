@@ -58,9 +58,9 @@ bundle alone does not verify those identities.
 Miniflare that Wrangler 4.153.0 pins, because that Miniflare pins `ws` 8.21.0, which
 [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) affects and
 CI's `bun audit` rejects. Miniflare 5.20261208.1 (Wrangler 4.173.1) ships `ws` 8.23.1
-itself, so remove the override in the Wrangler upgrade, with the checks above, that
-replaces this Miniflare; it applies to no other version. `test/siteMetadata.test.ts`
-runs `wrangler dev`, which loads Miniflare with the overridden `ws`.
+itself. When upgrading Wrangler past 4.153.0 (with the checks above), remove this
+override; it applies to no other Miniflare version. `test/siteMetadata.test.ts` runs
+`wrangler dev`, which loads Miniflare with the overridden `ws`.
 
 `upload_source_maps: false` preserves the upload policy from before
 [Wrangler 4.150](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.150.0)
