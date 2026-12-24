@@ -10,16 +10,7 @@
  * save it as a new file, and export a WAV; undo and redo.
  */
 export type DnbmSequencerCommand =
-  | "play"
-  | "stop"
-  | "togglePlay"
-  | "new"
-  | "open"
-  | "save"
-  | "saveAs"
-  | "export"
-  | "undo"
-  | "redo";
+  "play" | "stop" | "togglePlay" | "new" | "open" | "save" | "saveAs" | "export" | "undo" | "redo";
 
 /** The sequencer's state, as its instance reports it. */
 export interface DnbmSequencerState {
@@ -44,14 +35,7 @@ export interface DnbmSequencerState {
  * shuffle and repeat on or off.
  */
 export type DnbmPlayerCommand =
-  | "play"
-  | "pause"
-  | "togglePlay"
-  | "stop"
-  | "previous"
-  | "next"
-  | "toggleShuffle"
-  | "toggleRepeat";
+  "play" | "pause" | "togglePlay" | "stop" | "previous" | "next" | "toggleShuffle" | "toggleRepeat";
 
 /** The player's state, as its instance reports it. */
 export interface DnbmPlayerState {

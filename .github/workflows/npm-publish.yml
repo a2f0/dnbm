@@ -40,9 +40,9 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install
-      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.11.8
+          version: 2026.12.16
           install_args: bun node shellcheck aqua:WebAssembly/binaryen
           cache: true
       - run: bun install --frozen-lockfile
@@ -63,9 +63,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@f5be966e4a917d54244728e6a5fdcd1d93a35e6c # v5.2.6
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
-          version: 2026.11.8
+          version: 2026.12.16
           install_args: bun node aqua:WebAssembly/binaryen
           cache: false
       - run: bun install --frozen-lockfile
@@ -106,11 +106,11 @@ jobs:
         with:
           name: npm-package
           path: package
-      # Trusted publishing needs npm 11.5.1 or later; Node 26.13.0 ships 11.20.0. No
+      # Trusted publishing needs npm 11.5.1 or later; Node 26.15.1 ships 11.21.3. No
       # registry-url: its .npmrc would point npm at an empty NODE_AUTH_TOKEN.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.13.0
+          node-version: 26.15.1
           package-manager-cache: false
       # The ./ matters: npm reads a bare `package/<file>.tgz` as a GitHub owner/repo
       # shorthand and tries to clone it.

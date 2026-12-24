@@ -216,7 +216,8 @@ console.log(
 
   test("leaves the app module's import to the browser when a host bundles it", async () => {
     // The app's code is served with the assets; a host's bundler must not try to bundle
-    // it. webpack, Turbopack and Vite read these comments; Bun leaves the import alone.
+    // it. webpack, Turbopack and Vite read these comments; Bun leaves the import alone,
+    // and since 1.5 keeps the comments in its bundle.
     const shell = await readFile(join(installed, "lib", "shell.js"), "utf8");
     expect(shell).toContain(
       "import(/* webpackIgnore: true */ /* @vite-ignore */ /* turbopackIgnore: true */ url)",
@@ -228,7 +229,7 @@ console.log(
     });
     expect(bundled.success).toBe(true);
     const [output] = bundled.outputs;
-    expect(await output?.text()).toContain("return import(url);");
+    expect(await output?.text()).toMatch(/return import\((?:\/\*[^*]*\*\/ )*url\);/);
   });
 
   test("copies an app that serves from a nested path", async () => {

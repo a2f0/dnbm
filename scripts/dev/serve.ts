@@ -31,6 +31,8 @@ let headers = await siteHeaders();
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port,
+  // Bun defaults to production, which answers a failed request without its error page.
+  development: true,
   async fetch(request) {
     // URL parsing resolves "..", and normalize keeps the path inside dist.
     const path = normalize(new URL(request.url).pathname);
