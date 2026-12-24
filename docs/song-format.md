@@ -2,6 +2,7 @@
 
 A song is a JSON file, conventionally named `<title>.dnbm.json`. The format is
 designed for source control:
+
 - **Canonical.** Keys come in a fixed order, numbers round to each parameter's step,
   and nothing volatile (timestamps, random ids) is stored. Saving an unchanged song
   rewrites identical bytes, and `bun run songs:check` refuses a file that isn't in

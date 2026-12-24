@@ -8,8 +8,8 @@ workspace lockfile; `.mise.toml` pins controller tools, and
 
 ## Lockfile regeneration
 
-Bun 1.4.4 writes lockfile format 3 when the manifest has nested overrides, and
-normalizes it to format 2 after they are removed. A lower format number alone
+Bun 1.4.4 and later write lockfile format 3 when the manifest has nested overrides, and
+normalize it to format 2 after they are removed. A lower format number alone
 therefore does not show that an older runtime generated it. Let the pinned Bun
 [regenerate the lockfile](https://bun.com/docs/pm/lockfile), then verify
 `bun --version` and that `bun install --frozen-lockfile` succeeds without changing
@@ -39,11 +39,11 @@ playwright-core's list (`chromiumSwitches`). `scripts/testing/chrome.test.ts` fa
 when a playwright-core upgrade changes that list; copy the new one. The extra
 `UnexportableKeyDeletion` stops Chrome on macOS from spending about five seconds in
 the keychain after each context closes. If a Chrome update renames it, closing slows
-down again and `closeChrome` warns that it killed Chrome. The extra
-`HttpsFirstBalancedModeAutoEnable` keeps Chrome 157+ from upgrading `http://`
-navigations to public hosts to `https://`, which the site tracking test's
-`http://dnbm.a2f0.net` case needs. If a Chrome update renames it, that test fails
-with `ERR_BLOCKED_BY_CLIENT`.
+down again and `closeChrome` warns that it killed Chrome. playwright-core's own list
+has `HttpsFirstBalancedModeAutoEnable`, which keeps Chrome 157+ from upgrading
+`http://` navigations to public hosts to `https://`, as the site tracking test's
+`http://dnbm.a2f0.net` case needs. If a Chrome update renames it or playwright-core
+drops it, that test fails with `ERR_BLOCKED_BY_CLIENT`.
 
 ## Deployment compatibility
 
@@ -54,13 +54,20 @@ Worker version and bindings with this configuration, verify the domain through
 its owning Terraform plan, and preview the exact built assets. A successful
 bundle alone does not verify those identities.
 
-`package.json` overrides `ws` to 8.23.1 under `miniflare@5.20261023.0-beta`, the
-Miniflare that Wrangler 4.153.0 pins, because that Miniflare pins `ws` 8.21.0, which
-[GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) affects and
-CI's `bun audit` rejects. Miniflare 5.20261208.1 (Wrangler 4.173.1) ships `ws` 8.23.1
-itself. When upgrading Wrangler past 4.153.0 (with the checks above), remove this
-override; it applies to no other Miniflare version. `test/siteMetadata.test.ts` runs
-`wrangler dev`, which loads Miniflare with the overridden `ws`.
+`package.json` overrides `ws` to 8.23.4 under `miniflare@5.20261217.1`, the Miniflare
+that Wrangler 4.177.0 pins, because that Miniflare pins `ws` 8.23.1, which
+[GHSA-8862-65x6-997w](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w)
+and [GHSA-25qv-j4h4-x525](https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525)
+affect. The override applies to no other Miniflare version, so recheck it with every
+Wrangler upgrade: remove it once Miniflare pins `ws` 8.23.4 or later, and otherwise move
+it to the new Miniflare version. `test/siteMetadata.test.ts` runs `wrangler dev`, which
+loads Miniflare with the overridden `ws`.
+
+Wrangler 4.177.0 and that Miniflare also pin `undici` 8.13.1, which
+[undici's advisories](https://github.com/nodejs/undici/security/advisories) list as
+affected until 8.14.1. It isn't overridden: only development and deployment commands
+load it. `bun audit` can pass while a maintainer's own advisory is not yet in the
+registry's database, so check both packages' advisories when upgrading Wrangler.
 
 `upload_source_maps: false` preserves the upload policy from before
 [Wrangler 4.150](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.150.0)
