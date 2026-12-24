@@ -63,11 +63,17 @@ Wrangler upgrade: remove it once Miniflare pins `ws` 8.23.4 or later, and otherw
 it to the new Miniflare version. `test/siteMetadata.test.ts` runs `wrangler dev`, which
 loads Miniflare with the overridden `ws`.
 
-Wrangler 4.177.0 and that Miniflare also pin `undici` 8.13.1, which
-[undici's advisories](https://github.com/nodejs/undici/security/advisories) list as
-affected until 8.14.1. It isn't overridden: only development and deployment commands
-load it. `bun audit` can pass while a maintainer's own advisory is not yet in the
-registry's database, so check both packages' advisories when upgrading Wrangler.
+Wrangler 4.177.0 and that Miniflare also pin `undici` 8.13.1, which undici's
+[own advisories](https://github.com/nodejs/undici/security/advisories) list as affected
+until 8.14.1, among them two that weaken TLS certificate checks:
+[GHSA-fgj4-8x8v-fqhm](https://github.com/nodejs/undici/security/advisories/GHSA-fgj4-8x8v-fqhm)
+and [GHSA-5p8q-mfqp-v63m](https://github.com/nodejs/undici/security/advisories/GHSA-5p8q-mfqp-v63m).
+It isn't overridden: the published package doesn't include it, and only Wrangler's
+development and deployment commands load it. `bun audit` passes only because the
+registry's database doesn't list those advisories yet, and CI will fail once it does.
+Then, or before enabling `DNBM_DEPLOY`, upgrade to a Wrangler that pins `undici` 8.14.1
+or later, or override it for the packages that pin it, and remove this note. Check both
+packages' own advisories with every Wrangler upgrade.
 
 `upload_source_maps: false` preserves the upload policy from before
 [Wrangler 4.150](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.150.0)
