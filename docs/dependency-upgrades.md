@@ -71,9 +71,10 @@ and [GHSA-5p8q-mfqp-v63m](https://github.com/nodejs/undici/security/advisories/G
 It isn't overridden: the published package doesn't include it, and only Wrangler's
 development and deployment commands load it. `bun audit` passes only because the
 registry's database doesn't list those advisories yet, and CI will fail once it does.
-Then, or before enabling `DNBM_DEPLOY`, upgrade to a Wrangler that pins `undici` 8.14.1
-or later, or override it for the packages that pin it, and remove this note. Check both
-packages' own advisories with every Wrangler upgrade.
+Then, and in any case before the next deploy, by hand (`bun run deploy`) or from CI,
+upgrade to a Wrangler that pins `undici` 8.14.1 or later, or override it for the packages
+that pin it, and remove this note. Check both packages' own advisories with every
+Wrangler upgrade.
 
 `upload_source_maps: false` preserves the upload policy from before
 [Wrangler 4.150](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.150.0)
