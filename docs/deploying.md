@@ -47,9 +47,6 @@ bunx wrangler login   # once
 bun run deploy        # build, then wrangler deploy
 ```
 
-Before deploying, by hand or by setting `DNBM_DEPLOY`, resolve the `undici` advisories in
-[dependency maintenance](dependency-upgrades.md#deployment-compatibility).
-
 ## Deploy from CI
 
 The `deploy` job in `.github/workflows/ci.yml` deploys every push to `main` once:
