@@ -56,6 +56,9 @@
   "binaries": {
     "allow": []
   },
+  "skills": {
+    "profiles": ["core", "code", "web"]
+  },
   "permissions": {
     "executables": {
       "biome": "local",
