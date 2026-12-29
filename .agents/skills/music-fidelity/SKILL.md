@@ -1,6 +1,6 @@
 ---
 name: music-fidelity
-description: Use when improving dnbm. Render, compare, and refine.
+description: Improve dnbm audio, DSP, song fidelity, and listening UX with reproducible captures; not for performance-pass or deslopify-refactor.
 version: 0.1.0
 ---
 
@@ -87,8 +87,9 @@ not an unrelated synthesizer. Keep the probes with their reports.
 4. Dogfood both apps through real browser actions: select/load a song, play,
    pause/resume, stop, next/previous, seek, shuffle/repeat, and mobile-width
    overflow; check console/worklet errors and teardown. A clock advancing is
-   transport evidence, not proof of good sound. Capture UI screenshots only
-   through the managed take-screenshots skill; audio evidence stays in .fidelity.
+   transport evidence, not proof of good sound. Capture UI screenshots via
+   capture-artifacts (agent-tool screenshots, outside Git); audio evidence stays
+   in .fidelity.
 5. Run relevant Rust/audio/composition tests, then bun run check. Check finite,
    bounded output, rate/block-size parity for changed paths and real-time cost.
    Don't weaken safety checks or normalize raw evidence to hide a regression.
@@ -110,16 +111,8 @@ back into this skill instead of accumulating session journals.
 
 ## Verification and pitfalls
 
-- For paused transport, assert AudioContext state, resume calls and a frozen clock
-  over a negative window, then verify the requested engine slot after explicit
-  resume. A paused label alone misses audio restarts and pending-start races.
-- For asynchronous WAV export, preserve the score getter's after-engine-fetch
-  boundary and capture title with that score. Gate real worker reply delivery with
-  entered/release barriers, then change selection/title and verify actual download
-  name plus exact bytes against worker input and a reference render. Cover engine
-  loading, reverse-order concurrent exports, abort and failure cleanup; sleeps or
-  CPU throttling alone do not prove the race ordering. Keep live revision/hash and
-  red/green receipts in a new .fidelity pass, not this skill.
+- See docs/music-fidelity.md for paused-transport and async WAV-export
+  verification recipes.
 - PolyBLEP oscillators already exist; distortion after them can still alias.
 - Decay is time to -60 dB, not one exponential time constant. Don't globally
   lengthen envelopes without intending to alter every voice and filter contour.
